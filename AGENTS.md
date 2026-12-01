@@ -21,7 +21,7 @@ npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Typecheck (`tsc --noEmit`) runs in CI (`.github/workflows/apk.yml`) on every push; do not run it locally. Before declaring a task done, run only `npx expo lint <changed files>`, then push and check the CI result.
 
 ## Navigation & Routing
 
