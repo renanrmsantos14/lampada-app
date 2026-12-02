@@ -46,3 +46,9 @@ devices.json
 snapshot.json
 tinytuya.json
 tuya-raw.json
+
+# .claude/: só o que é do projeto (hook, settings e skills); o resto é local
+.claude/*
+!.claude/skills/
+!.claude/hooks/
+!.claude/settings.json
