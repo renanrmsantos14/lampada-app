@@ -39,3 +39,10 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Ambiente cloud (sessões cloud do Claude Code)
+
+- Ambiente "Padrão" em claude.ai/code, sem variáveis nem credenciais (o projeto não usa registro privado). O preparo roda no hook SessionStart (`.claude/hooks/session-start.sh` → `scripts/cloud-setup.sh`, log em `/tmp/cloud-setup.log`) e termina com `pnpm exec tsc --noEmit`; a sessão abre com `[cloud-setup] Pronto.` no contexto.
+- Na VM dá para codar, instalar dependências e rodar o typecheck. Não há UI web nem porta de dev: o app é Android (Expo/React Native, sem `react-native-web`). Não é verificável na VM: tela no aparelho, conexão TCP/UDP com a lâmpada, `expo-secure-store`, build do APK (roda no `apk.yml`).
+- Proibido na nuvem: `eas build`/`eas submit`/`eas update`, publicar release, mexer em `devices.json`, `tinytuya.json` ou qualquer chave local da lâmpada, `scripts/testar-*.mjs` (falam com a lâmpada real).
+- Skill de verificação em `.claude/skills/verificar-ambiente-cloud/` (versionada).
