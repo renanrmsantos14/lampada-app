@@ -58,6 +58,15 @@ jobs:
           "$APKSIGNER" verify "renanlight-v${{ steps.ver.outputs.version }}.apk"
           rm "$RUNNER_TEMP/release.p12"
 
+      # Trava: o APK não pode declarar sobreposição a outros apps (bancos como o Itaú bloqueiam o celular)
+      # e não pode ser debuggable.
+      - name: Conferir permissões e debuggable
+        run: |
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          BADGING="$("$AAPT2" dump badging "renanlight-v${{ steps.ver.outputs.version }}.apk")"
+          if echo "$BADGING" | grep -q "SYSTEM_ALERT_WINDOW"; then echo "SYSTEM_ALERT_WINDOW voltou ao APK"; exit 1; fi
+          if echo "$BADGING" | grep -q "application-debuggable"; then echo "APK debuggable"; exit 1; fi
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
